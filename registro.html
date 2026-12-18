@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login">
+        <h1>Registro</h1>
+        <p>Crea una cuenta nueva</p>
+
+        <form id="registroForm">
+            <label for="nuevoUsuario">Usuario</label>
+            <input type="text" id="nuevoUsuario" placeholder="Elige un usuario">
+
+            <label for="nuevaPassword">Contraseña</label>
+            <div class="password-container">
+                <input type="password" id="nuevaPassword" placeholder="Mínimo 6 caracteres">
+                <button type="button" id="togglePassword">Ver</button>
+            </div>
+
+            <button type="submit">Registrarse</button>
+
+            <p id="mensaje"></p>
+        </form>
+
+        <p class="registro">
+            ¿Ya tienes cuenta? <a href="index.html">Inicia sesión</a>
+        </p>
+    </div>
+
+    <script>
+        const registroForm = document.getElementById("registroForm");
+        const nuevoUsuario = document.getElementById("nuevoUsuario");
+        const nuevaPassword = document.getElementById("nuevaPassword");
+        const togglePassword = document.getElementById("togglePassword");
+        const mensaje = document.getElementById("mensaje");
+
+        togglePassword.addEventListener("click", function() {
+            if (nuevaPassword.type === "password") {
+                nuevaPassword.type = "text";
+                togglePassword.textContent = "Ocultar";
+            } else {
+                nuevaPassword.type = "password";
+                togglePassword.textContent = "Ver";
+            }
+        });
+
+        registroForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const userVal = nuevoUsuario.value.trim();
+            const passVal = nuevaPassword.value.trim();
+
+            if (userVal === "" || passVal === "") {
+                mensaje.textContent = "Completa todos los campos";
+                mensaje.style.color = "red";
+            } else if (passVal.length < 6) {
+                mensaje.textContent = "La contraseña debe tener al menos 6 caracteres";
+                mensaje.style.color = "red";
+            } else {
+                localStorage.setItem("usuarioRegistrado", userVal);
+                localStorage.setItem("passwordRegistrada", passVal);
+
+                mensaje.textContent = "Cuenta creada. Redirigiendo...";
+                mensaje.style.color = "#027409";
+
+                setTimeout(function() {
+                    window.location.href = "index.html";
+                }, 1500);
+            }
+        });
+    </script>
+
+</body>
+</html>

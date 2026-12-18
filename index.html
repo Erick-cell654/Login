@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login">
+        <h1>Bienvenido</h1>
+        <p>Inicia sesión en tu cuenta</p>
+
+        <form id="loginForm">
+            <label>Usuario</label>
+            <input type="text" id="usuario" placeholder="Ingresa tu usuario">
+
+            <label>Contraseña</label>
+            <div class="password-container">
+                <input type="password" id="password" placeholder="Ingresa tu contraseña">
+                <button type="button" id="togglePassword">Ver</button>
+            </div>
+
+            <a href="#" class="olvidar">¿Olvidaste tu contraseña?</a>
+            
+            <button type="submit">Ingresar</button>
+
+            <p id="mensaje"></p>
+
+        </form>
+
+        <p class="registro">
+            ¿No tienes cuenta? <a href="registro.html">Regístrate</a>
+        </p>
+    </div>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
